@@ -1,33 +1,21 @@
-import {
-  signInUser,
-  signOutUser,
-  registerUser,
-  getCurrentSession,
-  sendPasswordReset,
-  updatePassword,
-} from '@/lib/auth-service';
-import type { LoginRequest, RegisterRequest } from '../types/auth.types';
+import { apiFetch } from '@/lib/api-client';
+import { AuthTokens, LoginPayload, RegisterPayload, RegisterResponse } from '../types/auth.types';
 
-export async function login({ email, password }: LoginRequest) {
-  return signInUser({ email, password });
+export function register(payload: RegisterPayload): Promise<RegisterResponse> {
+  return apiFetch<RegisterResponse>('/auth/register', { method: 'POST', body: payload });
 }
 
-export async function register(req: RegisterRequest) {
-  return registerUser(req);
+export function login(payload: LoginPayload): Promise<AuthTokens> {
+  return apiFetch<AuthTokens>('/auth/login', { method: 'POST', body: payload });
 }
 
-export async function logout() {
-  return signOutUser();
+export function refresh(refreshToken: string): Promise<AuthTokens> {
+  return apiFetch<AuthTokens>('/auth/refresh', { method: 'POST', body: { refreshToken } });
 }
 
-export async function fetchCurrentSession() {
-  return getCurrentSession();
-}
-
-export async function requestPasswordReset(email: string) {
-  return sendPasswordReset(email);
-}
-
-export async function changePassword(newPassword: string) {
-  return updatePassword(newPassword);
+// Fire-and-forget by design: the backend no-ops on an already-invalid token (see
+// AuthService.logout), so the caller only needs to clear local session state either way —
+// there's nothing meaningful to do with this response.
+export function logout(refreshToken: string): Promise<void> {
+  return apiFetch<void>('/auth/logout', { method: 'POST', body: { refreshToken } });
 }
