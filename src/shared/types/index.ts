@@ -1,1 +1,2 @@
-export type { Currency, CountryCode, PaymentStatus, TransactionType, UserRole, KycStatus, ProviderKey } from './common.types';
+export type { Transaction, TransactionStatus } from './transaction';
+export type { StudentProfile, UserRole, PaymentMethod, WalletProvider, SettlementBankAccount } from './profile';

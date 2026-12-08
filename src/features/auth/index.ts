@@ -1,12 +1,4 @@
-export { default as LoginPage } from './pages/LoginPage';
-export { default as RegisterPage } from './pages/RegisterPage';
-export { default as CompleteProfilePage } from './pages/CompleteProfilePage';
-export { default as ForgotPasswordPage } from './pages/ForgotPasswordPage';
-export { default as ResetPasswordPage } from './pages/ResetPasswordPage';
-export { AuthShell } from './components/AuthShell';
-export { PasswordField } from './components/PasswordField';
+export { useAuthStore } from './store/useAuthStore';
 export * from './types/auth.types';
-export * from './api/auth.api';
-export * from './hooks/useSession';
-export * from './hooks/useLogin';
-export * from './hooks/useRegister';
+export { ApiError } from '@/lib/api-client';
+export { AuthProvider } from './components/AuthProvider';
