@@ -21,3 +21,6 @@ next-env.d.ts
 # AI
 CLAUDE.md
 .vercel
+
+# TypeScript incremental build cache
+*.tsbuildinfo
